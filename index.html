@@ -1,913 +1,608 @@
-3
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Project Name | Art Deco Interface</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
-<style>
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-:root {
-  --bg-deep:   #1a1612;
-  --bg-mid:    #2a221c;
-  --gold:      #cfb53b;
-  --old-gold:  #aa8c3a;
-  --bronze:    #cd7f32;
-  --copper:    #b87333;
-  --cream:     #f2e8d5;
-  --ivory:     #fffff0;
-  --onyx:      #353839;
-  --text:      #f2e8d5;
-  --dim:       rgba(242,232,213,0.6);
-}
-
-html, body {
-  width: 100%; height: 100%;
-  font-family: 'Montserrat', sans-serif;
-  background: var(--bg-deep);
-  color: var(--text);
-  overflow-x: hidden;
-}
-
-.hero {
-  min-height: 100vh;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: linear-gradient(145deg, #1a1612 0%, #2a221c 50%, #1a1612 100%);
-}
-
-/* Art Deco patterns */
-.deco-pattern {
-  position: absolute;
-  inset: 0;
-  background-image: 
-    repeating-linear-gradient(45deg, rgba(207,181,59,0.02) 0px, rgba(207,181,59,0.02) 20px, transparent 20px, transparent 40px),
-    repeating-linear-gradient(135deg, rgba(205,127,50,0.02) 0px, rgba(205,127,50,0.02) 20px, transparent 20px, transparent 40px);
-  z-index: 0;
-}
-
-/* Sunburst background */
-.sunburst {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 800px;
-  height: 800px;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(207,181,59,0.05) 0%, transparent 70%);
-  animation: sunburstRotate 40s linear infinite;
-  z-index: 0;
-}
-
-@keyframes sunburstRotate {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(360deg); }
-}
-
-/* Geometric shapes background */
-.geo-shapes {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  opacity: 0.1;
-}
-
-.geo-shape {
-  position: absolute;
-  border: 2px solid var(--gold);
-  transform: rotate(45deg);
-}
-
-.shape1 {
-  width: 200px;
-  height: 200px;
-  top: 10%;
-  left: 5%;
-  animation: shapeFloat 20s ease-in-out infinite;
-}
-
-.shape2 {
-  width: 300px;
-  height: 300px;
-  bottom: 5%;
-  right: 5%;
-  border-color: var(--bronze);
-  animation: shapeFloat 25s ease-in-out infinite reverse;
-}
-
-.shape3 {
-  width: 150px;
-  height: 150px;
-  top: 30%;
-  right: 20%;
-  border-color: var(--copper);
-  animation: shapeFloat 15s ease-in-out infinite;
-}
-
-@keyframes shapeFloat {
-  0%,100% { transform: rotate(45deg) translateY(0); }
-  50% { transform: rotate(55deg) translateY(-20px); }
-}
-
-nav {
-  position: relative;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 28px 60px;
-  background: linear-gradient(180deg, rgba(26,22,18,0.8) 0%, rgba(42,34,28,0.6) 100%);
-  backdrop-filter: blur(10px);
-  border-bottom: 2px solid;
-  border-image: repeating-linear-gradient(90deg, var(--gold), var(--bronze), var(--copper), var(--gold)) 1;
-  box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
-}
-
-.nav-logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 700;
-  font-size: 1.4rem;
-  letter-spacing: 0.15em;
-  color: var(--gold);
-  text-transform: uppercase;
-}
-
-.logo-icon {
-  width: 36px;
-  height: 36px;
-  background: linear-gradient(135deg, var(--gold), var(--bronze));
-  clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%);
-  animation: logoShimmer 4s ease-in-out infinite;
-}
-
-@keyframes logoShimmer {
-  0%,100% { opacity: 1; filter: drop-shadow(0 0 10px var(--gold)); }
-  50% { opacity: 0.8; filter: drop-shadow(0 0 30px var(--bronze)); }
-}
-
-.nav-links {
-  display: flex;
-  gap: 48px;
-  list-style: none;
-}
-
-.nav-links a {
-  text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--dim);
-  transition: 0.4s;
-  position: relative;
-  padding: 5px 0;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  font-family: 'Montserrat', sans-serif;
-}
-
-.nav-links a:hover { 
-  color: var(--gold);
-}
-
-.nav-links a.active {
-  color: var(--gold);
-}
-
-.nav-links a.active::before {
-  content: '◆';
-  position: absolute;
-  left: -20px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--gold);
-  font-size: 0.6rem;
-}
-
-.nav-links a.active::after {
-  content: '◆';
-  position: absolute;
-  right: -20px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--gold);
-  font-size: 0.6rem;
-}
-
-.content {
-  position: relative;
-  z-index: 20;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  padding: 20px 60px 0;
-  gap: 60px;
-}
-
-.copy {
-  flex: 0 0 450px;
-  max-width: 450px;
-}
-
-.copy h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(3.5rem, 6vw, 6rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.02em;
-  margin-bottom: 20px;
-  color: var(--cream);
-}
-
-.artdeco-text {
-  color: var(--gold);
-  font-weight: 800;
-  text-shadow: 
-    2px 2px 0 var(--bronze),
-    4px 4px 0 rgba(0,0,0,0.2);
-  display: inline-block;
-}
-
-.copy p {
-  color: var(--dim);
-  font-size: 1rem;
-  line-height: 1.9;
-  margin-bottom: 40px;
-  max-width: 380px;
-  font-weight: 300;
-  letter-spacing: 0.02em;
-}
-
-.cta-row {
-  display: flex;
-  gap: 20px;
-  align-items: center;
-}
-
-.btn {
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 600;
-  font-size: 0.9rem;
-  border: none;
-  padding: 14px 36px;
-  cursor: pointer;
-  transition: 0.4s;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  position: relative;
-  overflow: hidden;
-  background: transparent;
-}
-
-.btn-primary {
-  color: var(--gold);
-  border: 2px solid var(--gold);
-  clip-path: polygon(0% 0%, 95% 0%, 100% 20%, 100% 100%, 5% 100%, 0% 80%);
-}
-
-.btn-primary:hover {
-  background: var(--gold);
-  color: var(--bg-deep);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 30px -10px var(--gold);
-}
-
-.btn-outline {
-  color: var(--dim);
-  border: 1px solid var(--bronze);
-  clip-path: polygon(0% 0%, 95% 0%, 100% 20%, 100% 100%, 5% 100%, 0% 80%);
-}
-
-.btn-outline:hover {
-  border-color: var(--gold);
-  color: var(--gold);
-  background: rgba(207,181,59,0.1);
-}
-
-/* ART DECO 3D VISUAL - GEOMETRIC MASTERPIECE */
-.visual {
-  flex: 1;
-  position: relative;
-  height: 600px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  perspective: 1200px;
-  transform-style: preserve-3d;
-}
-
-.scene-artdeco {
-  position: relative;
-  width: 500px;
-  height: 500px;
-  transform-style: preserve-3d;
-  animation: decoRotate 30s infinite linear;
-}
-
-@keyframes decoRotate {
-  from { transform: rotateY(0deg) rotateX(10deg); }
-  to { transform: rotateY(360deg) rotateX(10deg); }
-}
-
-/* Central sunburst */
-.deco-sunburst {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 120px;
-  height: 120px;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(circle, var(--gold), var(--bronze));
-  border-radius: 50%;
-  box-shadow: 
-    0 0 60px var(--gold),
-    0 0 120px var(--bronze);
-  animation: sunburstPulse 4s ease-in-out infinite;
-  z-index: 10;
-}
-
-@keyframes sunburstPulse {
-  0%,100% { transform: translate(-50%, -50%) scale(1); }
-  50% { transform: translate(-50%, -50%) scale(1.1); }
-}
-
-/* Art Deco stepped pyramids */
-.deco-pyramid {
-  position: absolute;
-  width: 80px;
-  height: 80px;
-  transform-style: preserve-3d;
-  animation: pyramidGlide 8s ease-in-out infinite;
-}
-
-@keyframes pyramidGlide {
-  0%,100% { transform: translateY(0) rotateX(0) rotateY(0); }
-  50% { transform: translateY(-20px) rotateX(10deg) rotateY(10deg); }
-}
-
-.pyramid-step {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  border: 2px solid var(--gold);
-  transform-style: preserve-3d;
-  opacity: 0.6;
-}
-
-.step1 { transform: translateZ(20px); border-color: var(--gold); }
-.step2 { transform: translateZ(40px); width: 70%; height: 70%; left: 15%; top: 15%; border-color: var(--bronze); }
-.step3 { transform: translateZ(60px); width: 40%; height: 40%; left: 30%; top: 30%; border-color: var(--copper); }
-
-/* Floating geometric frames */
-.deco-frame {
-  position: absolute;
-  border: 2px solid;
-  transform-style: preserve-3d;
-  animation: frameFloat 10s ease-in-out infinite;
-}
-
-@keyframes frameFloat {
-  0%,100% { transform: rotateX(45deg) rotateY(45deg) translateZ(0); }
-  50% { transform: rotateX(55deg) rotateY(55deg) translateZ(30px); }
-}
-
-.frame-1 {
-  width: 180px;
-  height: 180px;
-  border-color: var(--gold);
-  transform: rotateX(45deg) rotateY(45deg);
-  box-shadow: 0 0 40px rgba(207,181,59,0.3);
-}
-
-.frame-2 {
-  width: 130px;
-  height: 130px;
-  border-color: var(--bronze);
-  transform: rotateX(45deg) rotateY(45deg) translateZ(40px);
-  border-style: double;
-}
-
-.frame-3 {
-  width: 80px;
-  height: 80px;
-  border-color: var(--copper);
-  transform: rotateX(45deg) rotateY(45deg) translateZ(80px);
-  border-width: 3px;
-}
-
-/* Art Deco ziggurats */
-.ziggurat {
-  position: absolute;
-  width: 100px;
-  height: 100px;
-  transform-style: preserve-3d;
-  animation: zigguratRise 12s ease-in-out infinite;
-}
-
-@keyframes zigguratRise {
-  0%,100% { transform: translateZ(0) rotateY(0); }
-  50% { transform: translateZ(30px) rotateY(15deg); }
-}
-
-.zig-level {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  border: 2px solid;
-  border-radius: 4px;
-  transform-style: preserve-3d;
-  opacity: 0.5;
-}
-
-.zig-1 { transform: translateZ(15px); border-color: var(--gold); }
-.zig-2 { transform: translateZ(30px); width: 80%; height: 80%; left: 10%; top: 10%; border-color: var(--bronze); }
-.zig-3 { transform: translateZ(45px); width: 60%; height: 60%; left: 20%; top: 20%; border-color: var(--copper); }
-.zig-4 { transform: translateZ(60px); width: 40%; height: 40%; left: 30%; top: 30%; border-color: var(--old-gold); }
-
-/* Floating columns */
-.deco-column {
-  position: absolute;
-  width: 30px;
-  height: 120px;
-  transform-style: preserve-3d;
-  animation: columnSway 6s ease-in-out infinite;
-}
-
-@keyframes columnSway {
-  0%,100% { transform: rotateY(0) rotateX(0); }
-  50% { transform: rotateY(10deg) rotateX(5deg); }
-}
-
-.column-base {
-  position: absolute;
-  width: 40px;
-  height: 40px;
-  left: -5px;
-  bottom: 0;
-  border: 2px solid var(--gold);
-  transform: rotateX(90deg) translateZ(20px);
-}
-
-.column-shaft {
-  position: absolute;
-  width: 20px;
-  height: 80px;
-  left: 5px;
-  top: 20px;
-  border: 2px solid var(--bronze);
-  border-width: 2px 2px 2px 2px;
-  transform: translateZ(10px);
-}
-
-.column-capital {
-  position: absolute;
-  width: 40px;
-  height: 20px;
-  left: -5px;
-  top: 0;
-  border: 2px solid var(--copper);
-  transform: translateZ(10px);
-}
-
-/* Floating art deco motifs */
-.deco-motif {
-  position: absolute;
-  color: var(--gold);
-  font-size: 3rem;
-  font-family: serif;
-  transform-style: preserve-3d;
-  animation: motifOrbit 15s linear infinite;
-  text-shadow: 0 0 30px currentColor;
-  opacity: 0.4;
-}
-
-@keyframes motifOrbit {
-  from { transform: rotateY(0deg) rotateX(0deg) translateZ(250px); }
-  to { transform: rotateY(360deg) rotateX(360deg) translateZ(250px); }
-}
-
-/* Floating particles - geometric */
-.deco-particle {
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  background: var(--gold);
-  transform-style: preserve-3d;
-  animation: particleGeometric 12s linear infinite;
-  opacity: 0.3;
-}
-
-@keyframes particleGeometric {
-  from { transform: rotateY(0deg) rotateX(0deg) translateZ(200px); }
-  to { transform: rotateY(360deg) rotateX(180deg) translateZ(200px); }
-}
-
-/* Waves - art deco style */
-.waves {
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 200px;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.waves svg {
-  position: absolute;
-  bottom: 0; left: 0;
-  width: 100%; height: 100%;
-  filter: drop-shadow(0 0 20px var(--gold));
-}
-
-/* Read more */
-.read-more {
-  position: absolute;
-  bottom: 36px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 20;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  color: var(--dim);
-  font-size: 0.8rem;
-  font-weight: 400;
-  letter-spacing: 0.2em;
-  cursor: pointer;
-  transition: 0.4s;
-  animation: bounceDeco 4s ease-in-out infinite;
-  text-transform: uppercase;
-}
-
-.read-more:hover { 
-  color: var(--gold);
-}
-
-@keyframes bounceDeco {
-  0%,100% { transform: translateX(-50%) translateY(0); }
-  50% { transform: translateX(-50%) translateY(8px); }
-}
-
-.read-more svg { 
-  opacity: 0.4;
-  filter: drop-shadow(0 0 5px var(--gold));
-}
-
-/* Stats panel - art deco */
-.stats-panel {
-  position: absolute;
-  top: 100px;
-  right: 40px;
-  z-index: 20;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  background: rgba(26,22,18,0.6);
-  backdrop-filter: blur(20px);
-  border: 2px solid;
-  border-image: repeating-linear-gradient(45deg, var(--gold), var(--bronze), var(--copper)) 1;
-  padding: 30px;
-  min-width: 200px;
-  box-shadow: 0 20px 40px -20px rgba(0,0,0,0.8);
-}
-
-.stat-item {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  position: relative;
-  padding: 10px 0;
-}
-
-.stat-item::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 30%;
-  height: 1px;
-  background: linear-gradient(90deg, var(--gold), transparent);
-}
-
-.stat-item:last-child::after {
-  display: none;
-}
-
-.stat-label {
-  color: var(--dim);
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  font-weight: 300;
-}
-
-.stat-value {
-  color: var(--gold);
-  font-weight: 700;
-  font-size: 1.6rem;
-  font-family: 'Cormorant Garamond', serif;
-  line-height: 1;
-}
-
-.stat-unit {
-  font-size: 0.8rem;
-  color: var(--bronze);
-  margin-left: 4px;
-}
-
-/* Responsive */
-@media (max-width: 1100px) {
-  nav { padding: 20px 30px; }
-  .content { flex-direction: column; padding: 30px 30px 0; }
-  .copy { max-width: 100%; flex: unset; }
-  .visual { width: 100%; height: 500px; }
-  .scene-artdeco { transform: scale(0.8); }
-  .stats-panel { position: relative; top: auto; right: auto; margin: 20px; }
-}
-
-@media (max-width: 600px) {
-  .scene-artdeco { transform: scale(0.6); }
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Tech Interface | Nebula Core</title>
+  <!-- Google Fonts & Base Styles (preserved from original, extended) -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- BASE & RESET (keep original flavor) ----- */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-deep:   #0d0628;
+      --bg-mid:    #150b3a;
+      --purple:    #6c22e0;
+      --purple2:   #8b3cf7;
+      --violet:    #4a1a9e;
+      --pink:      #e0389a;
+      --pink2:     #f04db3;
+      --gold:      #f5c842;
+      --cyan:      #47d4f5;
+      --text:      #ffffff;
+      --dim:       rgba(255,255,255,0.65);
+    }
+
+    html, body {
+      width: 100%; height: 100%;
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ----- HERO SECTION (modified to accommodate canvas) ----- */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(160deg, #1a0845 0%, #0e063a 40%, #0a0530 100%);
+      overflow: hidden; /* keep blobs inside */
+    }
+
+    /* ----- Blobs (keep original but ensure behind canvas) ----- */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .blob-tl {
+      width: 500px; height: 400px;
+      background: radial-gradient(circle, rgba(80,20,200,0.55), transparent 70%);
+      top: -100px; left: -80px;
+    }
+    .blob-tr {
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, rgba(40,10,130,0.7), transparent 70%);
+      top: -60px; right: -60px;
+    }
+    .blob-center {
+      width: 700px; height: 500px;
+      background: radial-gradient(circle, rgba(100,30,220,0.3), transparent 65%);
+      top: 15%; left: 30%;
+      transform: translateX(-50%);
+      animation: pulse 8s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:0.6;transform:translateX(-50%) scale(1)} 50%{opacity:1;transform:translateX(-50%) scale(1.08)} }
+
+    /* ----- NAV (preserved exactly) ----- */
+    nav {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 60px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      color: #fff;
+    }
+
+    .logo-icon {
+      width: 28px; height: 28px;
+      background: linear-gradient(135deg, var(--purple2), var(--pink));
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 38px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--dim);
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a:hover { color: #fff; }
+
+    .nav-links a.active {
+      color: #fff;
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -5px; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--pink), var(--purple2));
+      border-radius: 2px;
+    }
+
+    /* ----- CONTENT layout (modified to place canvas) ----- */
+    .content {
+      position: relative;
+      z-index: 15; /* above blobs but below UI overlays? canvas will be inside visual */
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 20px 60px 0;
+      gap: 60px;
+      pointer-events: none; /* allow clicks to pass to canvas? but we want button clicks */
+    }
+
+    /* Left copy - keep interactive */
+    .copy {
+      flex: 0 0 400px;
+      max-width: 400px;
+      pointer-events: auto; /* buttons clickable */
+      position: relative;
+      z-index: 30;
+    }
+
+    .copy h1 {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .copy p {
+      color: var(--dim);
+      font-size: 0.95rem;
+      line-height: 1.75;
+      font-weight: 400;
+      margin-bottom: 36px;
+      max-width: 340px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: none;
+      border-radius: 50px;
+      padding: 13px 30px;
+      cursor: pointer;
+      transition: all 0.25s;
+      letter-spacing: 0.02em;
+    }
+
+    .btn:active { transform: scale(0.96); }
+
+    .btn-pink {
+      background: linear-gradient(135deg, var(--pink), #c0287f);
+      color: #fff;
+      box-shadow: 0 6px 28px rgba(224,56,154,0.45);
+    }
+
+    .btn-pink:hover {
+      box-shadow: 0 8px 36px rgba(224,56,154,0.65);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.3);
+      padding: 11px 28px;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(255,255,255,0.55);
+    }
+
+    /* ----- VISUAL: Canvas container (replaces CSS 3D scene) ----- */
+    .visual {
+      flex: 1;
+      position: relative;
+      height: 550px;
+      min-width: 500px;
+      pointer-events: auto; /* canvas interaction */
+      z-index: 25;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -8px rgba(0,0,0,0.6), 0 0 0 1px rgba(139,60,247,0.3) inset;
+      backdrop-filter: blur(2px);
+    }
+
+    #three-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: transparent; /* let hero gradient show through? but we want deep space */
+    }
+
+    /* ----- Waves (preserved, but positioned lower) ----- */
+    .waves {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 200px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    .waves svg {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 100%;
+    }
+
+    /* ----- Read more (preserved) ----- */
+    .read-more {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--dim);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: color 0.2s;
+      animation: bounce 2.5s ease-in-out infinite;
+      pointer-events: auto;
+    }
+
+    .read-more:hover { color: #fff; }
+
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(6px); }
+    }
+
+    .read-more svg { opacity: 0.6; }
+
+    /* small responsive */
+    @media (max-width: 900px) {
+      nav { padding: 20px 28px; }
+      .content { flex-direction: column; padding: 30px 28px 0; align-items: flex-start; }
+      .copy { max-width: 100%; flex: unset; }
+      .visual { width: 100%; min-width: unset; height: 450px; }
+    }
+  </style>
 </head>
 <body>
-<section class="hero">
+  <section class="hero">
+    <!-- Blobs (original) -->
+    <div class="blob blob-tl"></div>
+    <div class="blob blob-tr"></div>
+    <div class="blob blob-center"></div>
 
-  <!-- Art Deco backgrounds -->
-  <div class="deco-pattern"></div>
-  <div class="sunburst"></div>
-  
-  <!-- Geometric shapes -->
-  <div class="geo-shapes">
-    <div class="geo-shape shape1"></div>
-    <div class="geo-shape shape2"></div>
-    <div class="geo-shape shape3"></div>
-  </div>
+    <!-- Navbar -->
+    <nav>
+      <div class="nav-logo">
+        <div class="logo-icon"></div>
+        NEBULA CORE
+      </div>
+      <ul class="nav-links">
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Career</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
 
-  <!-- Navbar -->
-  <nav>
-    <div class="nav-logo">
-      <div class="logo-icon"></div>
-      ART DECO
-    </div>
-    <ul class="nav-links">
-      <li><a href="#" class="active">Nav Link 1</a></li>
-      <li><a href="#">Nav Link 2</a></li>
-      <li><a href="#">Nav Link 3</a></li>
-      <li><a href="#">Nav Link 4</a></li>
-    </ul>
-  </nav>
+    <!-- Main content with 3D canvas -->
+    <div class="content">
+      <!-- Left copy (unchanged) -->
+      <div class="copy">
+        <h1>3D Tech<br>Interface</h1>
+        <p>Immersive web experience with real‑time 3D. Floating holograms, dynamic nodes, and futuristic design — powered by Three.js.</p>
+        <div class="cta-row">
+          <button class="btn btn-pink">Get Started</button>
+          <button class="btn btn-outline">View Demo</button>
+        </div>
+      </div>
 
-  <!-- Main content -->
-  <div class="content">
-
-    <!-- Left copy -->
-    <div class="copy">
-      <h1>
-        <span class="artdeco-text">Enter</span><br>
-        Text<br>
-        Here
-      </h1>
-      <p>Enter text here. Enter text here. Enter text here. Enter text here. Enter text here. Enter text here.</p>
-      <div class="cta-row">
-        <button class="btn btn-primary">Button 1</button>
-        <button class="btn btn-outline">Button 2</button>
+      <!-- Right visual: Three.js canvas -->
+      <div class="visual">
+        <canvas id="three-canvas"></canvas>
       </div>
     </div>
 
-    <!-- ART DECO 3D Visual -->
-    <div class="visual">
-      <div class="scene-artdeco" id="artdecoScene"></div>
+    <!-- Waves -->
+    <div class="waves">
+      <svg viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,120 C200,180 400,60 600,100 C800,140 1000,60 1200,90 C1320,110 1400,80 1440,70 L1440,200 L0,200 Z" fill="rgba(30,10,80,0.6)"/>
+        <path d="M0,150 C250,100 500,170 750,130 C1000,90 1250,160 1440,120 L1440,200 L0,200 Z" fill="rgba(20,6,60,0.8)"/>
+        <path d="M0,170 C300,140 600,190 900,160 C1100,140 1300,175 1440,155 L1440,200 L0,200 Z" fill="rgba(13,6,40,0.95)"/>
+      </svg>
     </div>
-  </div>
 
-  <!-- Stats panel -->
-  <div class="stats-panel">
-    <div class="stat-item">
-      <span class="stat-label">Enter Label</span>
-      <span class="stat-value">Enter</span>
+    <!-- Read more -->
+    <div class="read-more">
+      read more
+      <svg width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M1 1L8 9L15 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
     </div>
-    <div class="stat-item">
-      <span class="stat-label">Enter Label</span>
-      <span class="stat-value">Text</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-label">Enter Label</span>
-      <span class="stat-value">Here</span>
-    </div>
-  </div>
+  </section>
 
-  <!-- Waves -->
-  <div class="waves">
-    <svg viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0,120 C200,180 400,60 600,100 C800,140 1000,60 1200,90 C1320,110 1400,80 1440,70 L1440,200 L0,200 Z" fill="rgba(207,181,59,0.08)"/>
-      <path d="M0,150 C250,100 500,170 750,130 C1000,90 1250,160 1440,120 L1440,200 L0,200 Z" fill="rgba(205,127,50,0.05)"/>
-      <path d="M0,170 C300,140 600,190 900,160 C1100,140 1300,175 1440,155 L1440,200 L0,200 Z" fill="rgba(184,115,51,0.03)"/>
-    </svg>
-  </div>
-
-  <!-- Read more -->
-  <div class="read-more">
-    explore geometry
-    <svg width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M1 1L8 9L15 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-  </div>
-
-</section>
-
-<script>
-  // Art Deco 3D scene
-  const scene = document.getElementById('artdecoScene');
-  
-  // Add central sunburst
-  const sunburst = document.createElement('div');
-  sunburst.className = 'deco-sunburst';
-  scene.appendChild(sunburst);
-  
-  // Add floating pyramids
-  const pyramidPositions = [
-    { x: 120, y: -50, z: 70 },
-    { x: -120, y: 60, z: -60 },
-    { x: 90, y: 90, z: -100 },
-    { x: -90, y: -80, z: 90 },
-    { x: 150, y: -30, z: -80 },
-    { x: -150, y: 40, z: 80 }
-  ];
-  
-  pyramidPositions.forEach((pos, index) => {
-    const pyramid = document.createElement('div');
-    pyramid.className = 'deco-pyramid';
-    pyramid.style.transform = `translate3d(${pos.x}px, ${pos.y}px, ${pos.z}px)`;
-    pyramid.style.animationDelay = `-${index * 0.5}s`;
-    
-    // Add steps
-    for (let i = 1; i <= 3; i++) {
-      const step = document.createElement('div');
-      step.className = `pyramid-step step${i}`;
-      pyramid.appendChild(step);
+  <!-- Three.js library -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.128.0/build/three.module.js"
+      }
     }
-    
-    scene.appendChild(pyramid);
-  });
-  
-  // Add geometric frames
-  const framePositions = [
-    { x: 0, y: 0, z: 0 },
-    { x: 40, y: -30, z: 40 },
-    { x: -40, y: 30, z: -40 }
-  ];
-  
-  framePositions.forEach((pos, index) => {
-    const frame = document.createElement('div');
-    frame.className = `deco-frame frame-${index + 1}`;
-    frame.style.transform = `translate3d(${pos.x}px, ${pos.y}px, ${pos.z}px) rotateX(45deg) rotateY(45deg)`;
-    frame.style.animationDelay = `-${index * 0.3}s`;
-    scene.appendChild(frame);
-  });
-  
-  // Add ziggurats
-  const zigguratPositions = [
-    { x: 80, y: -40, z: 100 },
-    { x: -80, y: 50, z: -90 },
-    { x: 130, y: 20, z: -50 },
-    { x: -130, y: -20, z: 60 }
-  ];
-  
-  zigguratPositions.forEach((pos, index) => {
-    const ziggurat = document.createElement('div');
-    ziggurat.className = 'ziggurat';
-    ziggurat.style.transform = `translate3d(${pos.x}px, ${pos.y}px, ${pos.z}px)`;
-    ziggurat.style.animationDelay = `-${index * 0.7}s`;
-    
-    // Add levels
-    for (let i = 1; i <= 4; i++) {
-      const level = document.createElement('div');
-      level.className = `zig-level zig-${i}`;
-      ziggurat.appendChild(level);
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'https://unpkg.com/three@0.128.0/examples/jsm/controls/OrbitControls.js';
+
+    // --- setup scene with dark tech background ---
+    const canvas = document.getElementById('three-canvas');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x050b18); // deep navy
+
+    // subtle fog for depth
+    scene.fog = new THREE.FogExp2(0x050b18, 0.025);
+
+    const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+    camera.position.set(7, 3, 12);
+    camera.lookAt(0, 1, 0);
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.shadowMap.enabled = false; // keep perf
+    renderer.toneMapping = THREE.ReinhardToneMapping;
+    renderer.toneMappingExposure = 1.2;
+
+    // --- controls for slight auto-rotate, but limited to feel like a static display with motion ---
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 1.2;
+    controls.enableZoom = true;
+    controls.enablePan = false;
+    controls.maxPolarAngle = Math.PI / 2.2; // restrict below
+    controls.minDistance = 8;
+    controls.maxDistance = 22;
+    controls.target.set(0, 1.2, 0);
+
+    // --- lighting ---
+    const ambientLight = new THREE.AmbientLight(0x404080); // purple/blue
+    scene.add(ambientLight);
+
+    const pointLight1 = new THREE.PointLight(0x2266ff, 1.5, 30);
+    pointLight1.position.set(4, 5, 6);
+    scene.add(pointLight1);
+
+    const pointLight2 = new THREE.PointLight(0xff44aa, 1.2, 30);
+    pointLight2.position.set(-5, 3, 5);
+    scene.add(pointLight2);
+
+    const pointLight3 = new THREE.PointLight(0x44ccff, 1.0, 25);
+    pointLight3.position.set(2, -1, -8);
+    scene.add(pointLight3);
+
+    // additional directional light
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.6);
+    dirLight.position.set(1, 2, 1);
+    scene.add(dirLight);
+
+    // --- CENTERPIECE: futuristic torus knot + core ---
+    const knotGeo = new THREE.TorusKnotGeometry(1.8, 0.45, 180, 24);
+    const knotMat = new THREE.MeshStandardMaterial({
+      color: 0x3a7bd5,
+      emissive: 0x113355,
+      roughness: 0.25,
+      metalness: 0.8,
+      transparent: true,
+      opacity: 0.95
+    });
+    const knot = new THREE.Mesh(knotGeo, knotMat);
+    knot.position.y = 1.5;
+    scene.add(knot);
+
+    // wireframe overlay
+    const wireKnot = new THREE.Mesh(
+      new THREE.TorusKnotGeometry(1.85, 0.47, 180, 24),
+      new THREE.MeshBasicMaterial({ color: 0x5ac8fa, wireframe: true, transparent: true, opacity: 0.2 })
+    );
+    wireKnot.position.y = 1.5;
+    scene.add(wireKnot);
+
+    // inner core sphere
+    const coreGeo = new THREE.SphereGeometry(0.8, 32, 32);
+    const coreMat = new THREE.MeshStandardMaterial({
+      color: 0xaaccff,
+      emissive: 0x224488,
+      roughness: 0.1,
+      metalness: 0.3
+    });
+    const core = new THREE.Mesh(coreGeo, coreMat);
+    core.position.y = 1.5;
+    scene.add(core);
+
+    // core light
+    const coreLight = new THREE.PointLight(0x88aaff, 1.8, 12);
+    coreLight.position.set(0, 1.5, 0);
+    scene.add(coreLight);
+
+    // --- floating particles (tech nodes) ---
+    const particleCount = 1800;
+    const particleGeo = new THREE.BufferGeometry();
+    const positions = new Float32Array(particleCount * 3);
+    const colors = new Float32Array(particleCount * 3);
+
+    for (let i = 0; i < particleCount; i++) {
+      // spherical shell
+      const r = 4.5 + Math.random() * 5; // 4.5 to 9.5
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos((Math.random() * 2) - 1);
+      
+      const x = r * Math.sin(phi) * Math.cos(theta);
+      const y = r * Math.sin(phi) * Math.sin(theta) * 0.6 + 1.5; // flatten and center
+      const z = r * Math.cos(phi);
+
+      positions[i*3] = x;
+      positions[i*3+1] = y;
+      positions[i*3+2] = z;
+
+      // colors: cyan, blue, purple mix
+      const colorVal = Math.random();
+      let rC, gC, bC;
+      if (colorVal < 0.5) { rC=0.2; gC=0.8; bC=1.0; }
+      else if (colorVal < 0.8) { rC=0.5; gC=0.5; bC=1.0; }
+      else { rC=0.8; gC=0.3; bC=1.0; }
+      
+      colors[i*3] = rC;
+      colors[i*3+1] = gC;
+      colors[i*3+2] = bC;
     }
-    
-    scene.appendChild(ziggurat);
-  });
-  
-  // Add columns
-  const columnPositions = [
-    { x: 180, y: -40, z: 30, rotate: 0 },
-    { x: -180, y: 30, z: -40, rotate: 45 },
-    { x: 100, y: -70, z: -130, rotate: 90 },
-    { x: -100, y: 60, z: 120, rotate: 135 }
-  ];
-  
-  columnPositions.forEach((pos, index) => {
-    const column = document.createElement('div');
-    column.className = 'deco-column';
-    column.style.transform = `translate3d(${pos.x}px, ${pos.y}px, ${pos.z}px) rotateY(${pos.rotate}deg)`;
-    column.style.animationDelay = `-${index * 0.4}s`;
-    
-    // Add column parts
-    const base = document.createElement('div');
-    base.className = 'column-base';
-    const shaft = document.createElement('div');
-    shaft.className = 'column-shaft';
-    const capital = document.createElement('div');
-    capital.className = 'column-capital';
-    
-    column.appendChild(base);
-    column.appendChild(shaft);
-    column.appendChild(capital);
-    
-    scene.appendChild(column);
-  });
-  
-  // Add floating art deco motifs
-  const motifs = ['⚜️', '❖', '⬟', '⧫', '◈', '◆', '◊', '⬪'];
-  for (let i = 0; i < 20; i++) {
-    const motif = document.createElement('div');
-    motif.className = 'deco-motif';
-    motif.textContent = motifs[i % motifs.length];
-    
-    const angle = (i / 20) * Math.PI * 2;
-    const radius = 220;
-    const yOffset = Math.sin(angle * 4) * 60;
-    
-    motif.style.transform = `rotateY(${angle}rad) translateZ(${radius}px) translateY(${yOffset}px)`;
-    motif.style.animationDelay = `-${i * 0.2}s`;
-    motif.style.color = i % 3 === 0 ? 'var(--gold)' : i % 3 === 1 ? 'var(--bronze)' : 'var(--copper)';
-    
-    scene.appendChild(motif);
-  }
-  
-  // Add geometric particles
-  for (let i = 0; i < 40; i++) {
-    const particle = document.createElement('div');
-    particle.className = 'deco-particle';
-    
-    const colors = ['#cfb53b', '#aa8c3a', '#cd7f32', '#b87333'];
-    particle.style.background = colors[Math.floor(Math.random() * colors.length)];
-    
-    const angleX = Math.random() * Math.PI * 2;
-    const angleY = Math.random() * Math.PI * 2;
-    const radius = 180 + Math.random() * 120;
-    
-    particle.style.transform = `rotateY(${angleY}rad) rotateX(${angleX}rad) translateZ(${radius}px)`;
-    particle.style.animationDelay = `-${Math.random() * 5}s`;
-    particle.style.animationDuration = `${15 + Math.random() * 15}s`;
-    
-    scene.appendChild(particle);
-  }
-  
-  // Add floating geometric shapes
-  const smallShapes = ['□', '○', '△', '◇', '▽'];
-  for (let i = 0; i < 25; i++) {
-    const shape = document.createElement('div');
-    shape.style.position = 'absolute';
-    shape.style.width = '20px';
-    shape.style.height = '20px';
-    shape.style.display = 'flex';
-    shape.style.alignItems = 'center';
-    shape.style.justifyContent = 'center';
-    shape.style.fontSize = '1.2rem';
-    shape.style.color = i % 4 === 0 ? 'var(--gold)' : i % 4 === 1 ? 'var(--bronze)' : i % 4 === 2 ? 'var(--copper)' : 'var(--old-gold)';
-    shape.style.textShadow = '0 0 20px currentColor';
-    shape.style.opacity = '0.3';
-    shape.textContent = smallShapes[i % smallShapes.length];
-    
-    const angle = Math.random() * Math.PI * 2;
-    const radius = 160 + Math.random() * 100;
-    const y = (Math.random() - 0.5) * 200;
-    
-    shape.style.transform = `rotateY(${angle}rad) translateZ(${radius}px) translateY(${y}px)`;
-    shape.style.animation = `motifOrbit 15s linear infinite`;
-    shape.style.animationDelay = `-${Math.random() * 8}s`;
-    
-    scene.appendChild(shape);
-  }
-  
-  // Add floating golden bars (art deco lines)
-  for (let i = 0; i < 15; i++) {
-    const bar = document.createElement('div');
-    bar.style.position = 'absolute';
-    bar.style.width = '30px';
-    bar.style.height = '2px';
-    bar.style.background = 'linear-gradient(90deg, var(--gold), transparent)';
-    bar.style.transformStyle = 'preserve-3d';
-    
-    const angle = Math.random() * Math.PI * 2;
-    const radius = 200;
-    const y = (Math.random() - 0.5) * 180;
-    
-    bar.style.transform = `rotateY(${angle}rad) translateZ(${radius}px) translateY(${y}px) rotateZ(${Math.random() * 90}deg)`;
-    bar.style.animation = `particleGeometric 20s linear infinite`;
-    bar.style.animationDelay = `-${Math.random() * 10}s`;
-    
-    scene.appendChild(bar);
-  }
-</script>
+    particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    particleGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+    const particleMat = new THREE.PointsMaterial({
+      size: 0.1,
+      vertexColors: true,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const particles = new THREE.Points(particleGeo, particleMat);
+    scene.add(particles);
+
+    // --- floating cubes (data blocks) ---
+    const cubesGroup = new THREE.Group();
+    const cubeMat = new THREE.MeshStandardMaterial({ color: 0x3399ff, emissive: 0x113366 });
+    for (let i = 0; i < 40; i++) {
+      const size = 0.15 + Math.random()*0.25;
+      const cube = new THREE.Mesh(new THREE.BoxGeometry(size, size, size), cubeMat);
+      const angle = (i / 40) * Math.PI * 2;
+      const radius = 3.2 + Math.random() * 2;
+      const yOff = (Math.random() - 0.5) * 3.5 + 1.5;
+      cube.position.x = Math.cos(angle) * radius;
+      cube.position.z = Math.sin(angle) * radius;
+      cube.position.y = yOff;
+      cube.rotation.set(Math.random()*Math.PI, Math.random()*Math.PI, Math.random()*Math.PI);
+      cubesGroup.add(cube);
+    }
+    scene.add(cubesGroup);
+
+    // --- grid floor (holographic) ---
+    const gridHelper = new THREE.GridHelper(18, 20, 0x00ffff, 0x3366aa);
+    gridHelper.position.y = -0.5;
+    gridHelper.material.opacity = 0.15;
+    gridHelper.material.transparent = true;
+    scene.add(gridHelper);
+
+    // transparent disc beneath
+    const discGeo = new THREE.CircleGeometry(8, 32);
+    const discMat = new THREE.MeshStandardMaterial({
+      color: 0x113366,
+      emissive: 0x081020,
+      transparent: true,
+      opacity: 0.2,
+      side: THREE.DoubleSide
+    });
+    const disc = new THREE.Mesh(discGeo, discMat);
+    disc.rotation.x = -Math.PI/2;
+    disc.position.y = -0.6;
+    scene.add(disc);
+
+    // --- small floating rings (orbital paths) ---
+    const ringMat = new THREE.LineBasicMaterial({ color: 0x44aaff, opacity: 0.1, transparent: true });
+    for (let j = 0; j < 3; j++) {
+      const radius = 3.8 + j * 1.2;
+      const points = [];
+      for (let i = 0; i <= 64; i++) {
+        const angle = (i / 64) * Math.PI * 2;
+        points.push(new THREE.Vector3(
+          Math.cos(angle) * radius,
+          Math.sin(angle) * radius * 0.3 + 1.5,
+          Math.sin(angle) * radius * 0.5
+        ));
+      }
+      const lineGeo = new THREE.BufferGeometry().setFromPoints(points);
+      const line = new THREE.LineLoop(lineGeo, ringMat);
+      scene.add(line);
+    }
+
+    // --- starfield (distant) ---
+    const starsGeo = new THREE.BufferGeometry();
+    const starsPos = new Float32Array(600 * 3);
+    for (let i = 0; i < 600; i++) {
+      const r = 30 + Math.random() * 40;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos((Math.random() * 2) - 1);
+      starsPos[i*3] = r * Math.sin(phi) * Math.cos(theta);
+      starsPos[i*3+1] = r * Math.sin(phi) * Math.sin(theta);
+      starsPos[i*3+2] = r * Math.cos(phi);
+    }
+    starsGeo.setAttribute('position', new THREE.BufferAttribute(starsPos, 3));
+    const starsMat = new THREE.PointsMaterial({ color: 0xaaccff, size: 0.2, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending });
+    const stars = new THREE.Points(starsGeo, starsMat);
+    scene.add(stars);
+
+    // --- animation loop ---
+    let clock = new THREE.Clock();
+
+    function animate() {
+      const delta = clock.getDelta();
+      const elapsed = performance.now() * 0.001;
+
+      // rotate central objects
+      knot.rotation.x += 0.001;
+      knot.rotation.y += 0.002;
+      wireKnot.rotation.copy(knot.rotation);
+
+      core.rotation.x -= 0.0005;
+      core.rotation.y -= 0.001;
+
+      // pulse core light
+      coreLight.intensity = 1.5 + Math.sin(elapsed * 5) * 0.4;
+
+      // rotate particles and cubes
+      particles.rotation.y += 0.0002;
+      cubesGroup.rotation.y += 0.0008;
+
+      controls.update();
+
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    // --- resize handler ---
+    window.addEventListener('resize', onWindowResize, false);
+    function onWindowResize() {
+      const width = document.querySelector('.visual').clientWidth;
+      const height = document.querySelector('.visual').clientHeight;
+      renderer.setSize(width, height);
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+    }
+
+    // trigger initial resize
+    setTimeout(() => onWindowResize(), 10);
+  </script>
 </body>
 </html>
