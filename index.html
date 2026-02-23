@@ -3,25 +3,27 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Cloud Core | Data Center Interface</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>Project Name | Hyper 3D Interface</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-  --bg-deep:   #0b1a2f;
-  --bg-mid:    #122b44;
-  --cloud:     #7fb7ff;
-  --server:    #4a90e2;
-  --data:      #50e3c2;
-  --edge:      #f5a623;
+  --bg-deep:   #050510;
+  --bg-mid:    #0a0a20;
+  --primary:   #ff3366;
+  --secondary: #33ccff;
+  --accent:    #ffcc00;
+  --purple:    #9966ff;
+  --pink:      #ff66aa;
+  --cyan:      #00ffff;
   --text:      #ffffff;
   --dim:       rgba(255,255,255,0.7);
 }
 
 html, body {
   width: 100%; height: 100%;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   background: var(--bg-deep);
   color: var(--text);
   overflow-x: hidden;
@@ -33,18 +35,101 @@ html, body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: linear-gradient(145deg, #0b1a2f 0%, #1a3349 100%);
+  background: radial-gradient(ellipse at 30% 40%, #1a0a2a, #050510);
 }
 
-/* Cloud network grid */
-.cloud-grid {
+/* Enhanced glow blobs */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 1;
+}
+.blob-tl {
+  width: 600px; height: 500px;
+  background: radial-gradient(circle, rgba(255,51,102,0.3), transparent 70%);
+  top: -150px; left: -100px;
+  animation: blobMove 20s ease-in-out infinite;
+}
+.blob-tr {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(51,204,255,0.3), transparent 70%);
+  top: -80px; right: -80px;
+  animation: blobMove 25s ease-in-out infinite reverse;
+}
+.blob-center {
+  width: 800px; height: 600px;
+  background: radial-gradient(circle, rgba(153,102,255,0.25), transparent 65%);
+  top: 20%; left: 40%;
+  transform: translateX(-50%);
+  animation: blobPulse 10s ease-in-out infinite;
+}
+
+@keyframes blobMove {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(50px, 30px); }
+  66% { transform: translate(-30px, -20px); }
+}
+
+@keyframes blobPulse {
+  0%,100% { opacity:0.4; transform: translateX(-50%) scale(1); }
+  50% { opacity:0.8; transform: translateX(-50%) scale(1.2); }
+}
+
+/* Grid background with perspective */
+.grid-container {
   position: absolute;
   inset: 0;
+  perspective: 800px;
+  transform-style: preserve-3d;
+  z-index: 0;
+  opacity: 0.2;
+}
+
+.grid-3d {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  left: -50%;
+  top: -50%;
   background-image: 
-    linear-gradient(rgba(127, 183, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(127, 183, 255, 0.05) 1px, transparent 1px);
-  background-size: 30px 30px;
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  transform: rotateX(60deg) rotateY(0deg) translateZ(-100px);
+  animation: gridRotate 60s linear infinite;
+}
+
+@keyframes gridRotate {
+  from { transform: rotateX(60deg) rotateY(0deg) translateZ(-100px); }
+  to { transform: rotateX(60deg) rotateY(360deg) translateZ(-100px); }
+}
+
+/* Floating particles system */
+.particle-system {
+  position: absolute;
+  inset: 0;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  z-index: 2;
   pointer-events: none;
+}
+
+.particle-3d {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 15px currentColor;
+  animation: particleOrbit 20s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes particleOrbit {
+  from { transform: rotateY(0deg) rotateX(0deg) translateZ(300px); }
+  to { transform: rotateY(360deg) rotateX(360deg) translateZ(300px); }
 }
 
 nav {
@@ -54,36 +139,35 @@ nav {
   align-items: center;
   justify-content: space-between;
   padding: 28px 60px;
-  background: rgba(11, 26, 47, 0.8);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(127, 183, 255, 0.2);
+  background: rgba(5,5,16,0.5);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255,51,102,0.3);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
 }
 
-.logo {
+.nav-logo {
   display: flex;
   align-items: center;
   gap: 12px;
   font-weight: 800;
-  font-size: 1.3rem;
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+  color: #fff;
+  text-transform: uppercase;
 }
 
 .logo-icon {
-  width: 32px;
-  height: 32px;
-  background: linear-gradient(135deg, var(--cloud), var(--data));
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
   border-radius: 8px;
-  position: relative;
-  overflow: hidden;
+  transform: rotate(45deg);
+  animation: logoSpin 6s linear infinite;
+  box-shadow: 0 0 30px var(--primary);
 }
 
-.logo-icon::before {
-  content: '☁️';
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.2rem;
+@keyframes logoSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .nav-links {
@@ -94,52 +178,82 @@ nav {
 
 .nav-links a {
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--dim);
   transition: 0.3s;
+  position: relative;
+  padding: 5px 0;
 }
 
-.nav-links a:hover, .nav-links a.active {
-  color: var(--cloud);
-  text-shadow: 0 0 10px var(--cloud);
+.nav-links a:hover { 
+  color: #fff;
+  text-shadow: 0 0 15px var(--primary);
+}
+
+.nav-links a.active {
+  color: #fff;
 }
 
 .nav-links a.active::after {
   content: '';
-  display: block;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, var(--cloud), var(--data));
-  margin-top: 4px;
+  position: absolute;
+  bottom: -5px; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+  border-radius: 3px;
+  box-shadow: 0 0 15px var(--primary);
+  animation: navGlow 2s linear infinite;
+}
+
+@keyframes navGlow {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.5; }
 }
 
 .content {
   position: relative;
-  z-index: 5;
+  z-index: 10;
   flex: 1;
   display: flex;
   align-items: center;
-  padding: 20px 60px;
+  padding: 20px 60px 0;
   gap: 60px;
 }
 
 .copy {
   flex: 0 0 450px;
+  max-width: 450px;
+  animation: copyFloat 3s ease-in-out infinite;
+}
+
+@keyframes copyFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
 .copy h1 {
-  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+  font-size: clamp(2.5rem, 4vw, 4rem);
   font-weight: 800;
   line-height: 1.1;
+  letter-spacing: -0.02em;
   margin-bottom: 20px;
+  text-transform: uppercase;
 }
 
-.cloud-text {
-  background: linear-gradient(135deg, var(--cloud), var(--data));
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  animation: gradientShift 5s linear infinite;
+  background-size: 200% 200%;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 .copy p {
@@ -153,334 +267,581 @@ nav {
 .cta-row {
   display: flex;
   gap: 16px;
+  align-items: center;
 }
 
 .btn {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-weight: 700;
   font-size: 0.9rem;
   border: none;
-  border-radius: 12px;
+  border-radius: 30px;
   padding: 14px 32px;
   cursor: pointer;
   transition: 0.3s;
   letter-spacing: 0.05em;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
 }
 
-.btn-primary {
-  background: linear-gradient(135deg, var(--cloud), var(--data));
-  color: #000;
-  box-shadow: 0 0 30px rgba(127, 183, 255, 0.5);
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
 }
 
-.btn-primary:hover {
+.btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-pink {
+  background: linear-gradient(135deg, var(--primary), #c0287f);
+  color: #fff;
+  box-shadow: 0 0 30px rgba(255,51,102,0.5);
+  position: relative;
+  z-index: 1;
+}
+
+.btn-pink:hover {
+  box-shadow: 0 0 50px rgba(255,51,102,0.8);
   transform: translateY(-2px);
-  box-shadow: 0 0 50px rgba(80, 227, 194, 0.6);
 }
 
 .btn-outline {
   background: transparent;
-  color: var(--cloud);
-  border: 2px solid var(--cloud);
+  color: #fff;
+  border: 2px solid rgba(255,255,255,0.3);
+  backdrop-filter: blur(5px);
 }
 
 .btn-outline:hover {
-  background: rgba(127, 183, 255, 0.1);
-  border-color: var(--data);
-  color: var(--data);
+  background: rgba(255,255,255,0.1);
+  border-color: var(--secondary);
+  box-shadow: 0 0 30px var(--secondary);
 }
 
-/* 3D Cloud Data Center */
+/* HYPER 3D Visual - FIXED */
 .visual {
   flex: 1;
-  height: 500px;
   position: relative;
+  height: 600px;
   display: flex;
   align-items: center;
   justify-content: center;
+  perspective: 1200px;
+  transform-style: preserve-3d;
 }
 
-.cloud-scene {
+/* Main 3D scene container - smoother rotation */
+.scene-3d {
+  position: relative;
   width: 500px;
   height: 500px;
-  position: relative;
   transform-style: preserve-3d;
-  animation: cloudFloat 10s ease-in-out infinite;
+  animation: smoothRotate 25s infinite linear;
 }
 
-@keyframes cloudFloat {
-  0%, 100% { transform: rotateY(0deg) rotateX(5deg) translateY(0); }
-  50% { transform: rotateY(10deg) rotateX(8deg) translateY(-15px); }
+@keyframes smoothRotate {
+  from { transform: rotateY(0deg) rotateX(10deg); }
+  to { transform: rotateY(360deg) rotateX(10deg); }
 }
 
-/* Server racks */
-.server-rack {
+/* Central core */
+.core-sphere {
   position: absolute;
+  top: 50%;
+  left: 50%;
   width: 80px;
-  height: 160px;
-  background: linear-gradient(145deg, #1a3349, #0b1a2f);
-  border: 2px solid var(--cloud);
-  border-radius: 8px;
-  transform-style: preserve-3d;
-  box-shadow: 0 0 30px rgba(127, 183, 255, 0.3);
+  height: 80px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, var(--primary), var(--purple));
+  border-radius: 50%;
+  box-shadow: 0 0 60px var(--primary);
+  animation: corePulse 3s ease-in-out infinite;
+  z-index: 10;
 }
 
-.rack-front {
+@keyframes corePulse {
+  0%,100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+  50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+}
+
+/* Orbiting rings - simplified */
+.orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 2px solid;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  opacity: 0.4;
+}
+
+.ring-1 {
+  width: 200px;
+  height: 200px;
+  border-color: var(--primary);
+  transform: translate(-50%, -50%) rotateX(90deg);
+  animation: ringSpin 8s linear infinite;
+}
+
+.ring-2 {
+  width: 300px;
+  height: 300px;
+  border-color: var(--secondary);
+  transform: translate(-50%, -50%) rotateX(90deg) rotateY(45deg);
+  animation: ringSpin 12s linear infinite reverse;
+}
+
+.ring-3 {
+  width: 400px;
+  height: 400px;
+  border-color: var(--accent);
+  transform: translate(-50%, -50%) rotateX(90deg) rotateY(90deg);
+  animation: ringSpin 16s linear infinite;
+}
+
+@keyframes ringSpin {
+  from { transform: translate(-50%, -50%) rotateX(90deg) rotateY(0deg); }
+  to { transform: translate(-50%, -50%) rotateX(90deg) rotateY(360deg); }
+}
+
+/* Floating cubes - reduced count and better spacing */
+.cube-container {
   position: absolute;
   width: 100%;
   height: 100%;
+  transform-style: preserve-3d;
+}
+
+.cube {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  transform-style: preserve-3d;
+  animation: cubeFloat 6s ease-in-out infinite;
+}
+
+@keyframes cubeFloat {
+  0%,100% { transform: translateZ(0) rotateX(0) rotateY(0); }
+  50% { transform: translateZ(20px) rotateX(10deg) rotateY(10deg); }
+}
+
+.cube-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 2px solid;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(2px);
+}
+
+/* Orbiting objects */
+.orbiter {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: orbitMove 15s linear infinite;
+}
+
+@keyframes orbitMove {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+.orbiter-object {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: var(--primary);
+  border-radius: 50%;
+  box-shadow: 0 0 30px currentColor;
+  opacity: 0.7;
+}
+
+/* Floating particles - clean */
+.floating-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 15px currentColor;
+  animation: particleDrift 10s linear infinite;
+  opacity: 0.5;
+}
+
+@keyframes particleDrift {
+  from { transform: rotateY(0deg) translateZ(250px); }
+  to { transform: rotateY(360deg) translateZ(250px); }
+}
+
+/* Waves */
+.waves {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 200px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.waves svg {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 100%;
+  filter: drop-shadow(0 0 20px var(--primary));
+}
+
+/* Read more */
+.read-more {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
+  align-items: center;
+  gap: 6px;
+  color: var(--dim);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  transition: 0.3s;
+  animation: bounce 2.5s ease-in-out infinite;
+  text-transform: uppercase;
 }
 
-.rack-led {
-  width: 100%;
-  height: 12px;
-  background: linear-gradient(90deg, var(--cloud), var(--data));
-  border-radius: 2px;
-  animation: ledPulse 2s ease-in-out infinite;
+.read-more:hover { 
+  color: #fff;
+  text-shadow: 0 0 20px var(--primary);
 }
 
-@keyframes ledPulse {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 1; }
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(10px); }
 }
 
-/* Data flows */
-.data-flow {
+.read-more svg { 
+  opacity: 0.6;
+  filter: drop-shadow(0 0 10px var(--primary));
+}
+
+/* Stats panel */
+.stats-panel {
   position: absolute;
-  height: 3px;
-  background: linear-gradient(90deg, var(--data), transparent);
-  transform-origin: 0 0;
-  animation: flowPulse 2s ease-in-out infinite;
-}
-
-@keyframes flowPulse {
-  0%, 100% { opacity: 0.3; }
-  50% { opacity: 1; }
-}
-
-/* Floating data clouds */
-.data-cloud {
-  position: absolute;
-  background: rgba(127, 183, 255, 0.1);
-  border: 1px solid var(--cloud);
-  border-radius: 50%;
-  backdrop-filter: blur(5px);
-  animation: cloudPulse 4s ease-in-out infinite;
-}
-
-@keyframes cloudPulse {
-  0%, 100% { transform: scale(1); opacity: 0.3; }
-  50% { transform: scale(1.2); opacity: 0.6; }
-}
-
-/* Server metrics */
-.metrics-panel {
-  position: absolute;
-  bottom: 40px;
+  top: 100px;
   right: 40px;
   z-index: 20;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
+  flex-direction: column;
   gap: 15px;
+  background: rgba(5,5,16,0.6);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,51,102,0.3);
+  border-radius: 20px;
+  padding: 20px;
+  animation: panelGlow 3s ease-in-out infinite;
 }
 
-.metric-box {
-  background: rgba(11, 26, 47, 0.9);
-  border: 1px solid var(--cloud);
-  border-radius: 12px;
-  padding: 15px;
-  min-width: 120px;
-  backdrop-filter: blur(10px);
+@keyframes panelGlow {
+  0%,100% { box-shadow: 0 0 30px rgba(255,51,102,0.3); }
+  50% { box-shadow: 0 0 60px rgba(51,204,255,0.3); }
 }
 
-.metric-label {
-  font-size: 0.7rem;
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.stat-label {
   color: var(--dim);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-bottom: 5px;
-}
-
-.metric-value {
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--data);
-}
-
-.metric-unit {
   font-size: 0.8rem;
-  color: var(--dim);
-  margin-left: 2px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.stat-value {
+  color: var(--secondary);
+  font-weight: 700;
+  font-size: 1rem;
+  text-shadow: 0 0 15px currentColor;
 }
 
 /* Responsive */
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
   nav { padding: 20px 30px; }
-  .content { flex-direction: column; padding: 20px 30px; }
+  .content { flex-direction: column; padding: 30px 30px 0; }
   .copy { max-width: 100%; flex: unset; }
-  .visual { width: 100%; height: 400px; }
-  .cloud-scene { transform: scale(0.7); }
+  .visual { width: 100%; height: 500px; }
+  .scene-3d { transform: scale(0.8); }
+  .stats-panel { position: relative; top: auto; right: auto; margin: 20px; }
+}
+
+@media (max-width: 600px) {
+  .scene-3d { transform: scale(0.6); }
 }
 </style>
 </head>
 <body>
 <section class="hero">
-  <div class="cloud-grid"></div>
 
+  <!-- Enhanced blobs -->
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-tr"></div>
+  <div class="blob blob-center"></div>
+
+  <!-- 3D Grid background -->
+  <div class="grid-container">
+    <div class="grid-3d"></div>
+  </div>
+
+  <!-- Particle system -->
+  <div class="particle-system" id="particleSystem"></div>
+
+  <!-- Navbar -->
   <nav>
-    <div class="logo">
+    <div class="nav-logo">
       <div class="logo-icon"></div>
-      CLOUD<span style="color: var(--data);">CORE</span>
+      PROJECT NAME
     </div>
     <ul class="nav-links">
-      <li><a href="#" class="active">Compute</a></li>
-      <li><a href="#">Storage</a></li>
-      <li><a href="#">Network</a></li>
-      <li><a href="#">Edge</a></li>
+      <li><a href="#" class="active">Nav Link 1</a></li>
+      <li><a href="#">Nav Link 2</a></li>
+      <li><a href="#">Nav Link 3</a></li>
+      <li><a href="#">Nav Link 4</a></li>
     </ul>
   </nav>
 
+  <!-- Main content -->
   <div class="content">
+
+    <!-- Left copy -->
     <div class="copy">
       <h1>
-        <span class="cloud-text">Global</span><br>
-        Data Center<br>
-        Platform
+        <span class="gradient-text">Enter</span><br>
+        Text<br>
+        Here
       </h1>
-      <p>Distributed cloud infrastructure across 30 regions. 99.999% uptime, unlimited scalability.</p>
+      <p>Enter text here. Enter text here. Enter text here. Enter text here. Enter text here. Enter text here.</p>
       <div class="cta-row">
-        <button class="btn btn-primary">Deploy Now</button>
-        <button class="btn btn-outline">View Regions</button>
+        <button class="btn btn-pink">Button 1</button>
+        <button class="btn btn-outline">Button 2</button>
       </div>
     </div>
 
+    <!-- HYPER 3D Visual - FIXED -->
     <div class="visual">
-      <div class="cloud-scene" id="cloudScene"></div>
+      <div class="scene-3d" id="hyperScene"></div>
     </div>
   </div>
 
-  <!-- Metrics panel -->
-  <div class="metrics-panel">
-    <div class="metric-box">
-      <div class="metric-label">Compute</div>
-      <div class="metric-value">384<span class="metric-unit">vCPU</span></div>
+  <!-- Stats panel -->
+  <div class="stats-panel">
+    <div class="stat-item">
+      <span class="stat-label">Enter Label</span>
+      <span class="stat-value">Enter</span>
     </div>
-    <div class="metric-box">
-      <div class="metric-label">Storage</div>
-      <div class="metric-value">1.2<span class="metric-unit">PB</span></div>
+    <div class="stat-item">
+      <span class="stat-label">Enter Label</span>
+      <span class="stat-value">Text</span>
     </div>
-    <div class="metric-box">
-      <div class="metric-label">Regions</div>
-      <div class="metric-value">30</div>
+    <div class="stat-item">
+      <span class="stat-label">Enter Label</span>
+      <span class="stat-value">Here</span>
     </div>
-    <div class="metric-box">
-      <div class="metric-label">Uptime</div>
-      <div class="metric-value">99.999<span class="metric-unit">%</span></div>
+    <div class="stat-item">
+      <span class="stat-label">Enter Label</span>
+      <span class="stat-value">3D</span>
     </div>
   </div>
 
-  <script>
-    const scene = document.getElementById('cloudScene');
+  <!-- Waves -->
+  <div class="waves">
+    <svg viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,120 C200,180 400,60 600,100 C800,140 1000,60 1200,90 C1320,110 1400,80 1440,70 L1440,200 L0,200 Z" fill="rgba(255,51,102,0.2)"/>
+      <path d="M0,150 C250,100 500,170 750,130 C1000,90 1250,160 1440,120 L1440,200 L0,200 Z" fill="rgba(51,204,255,0.15)"/>
+      <path d="M0,170 C300,140 600,190 900,160 C1100,140 1300,175 1440,155 L1440,200 L0,200 Z" fill="rgba(255,204,0,0.1)"/>
+    </svg>
+  </div>
 
-    // Create server racks in a circular pattern
-    const rackCount = 8;
-    for (let i = 0; i < rackCount; i++) {
-      const rack = document.createElement('div');
-      rack.className = 'server-rack';
-      
-      const angle = (i / rackCount) * Math.PI * 2;
-      const radius = 180;
-      const heightOffset = Math.sin(angle * 2) * 50;
-      
-      rack.style.transform = `translate3d(${Math.cos(angle) * radius}px, ${Math.sin(angle) * radius * 0.5 + heightOffset}px, ${Math.sin(angle) * radius}px) rotateY(${angle}rad)`;
-      
-      // Add LEDs
-      for (let j = 0; j < 6; j++) {
-        const led = document.createElement('div');
-        led.className = 'rack-led';
-        led.style.animationDelay = `-${j * 0.3}s`;
-        rack.appendChild(led);
-      }
-      
-      scene.appendChild(rack);
-    }
+  <!-- Read more -->
+  <div class="read-more">
+    read more
+    <svg width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M1 1L8 9L15 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
 
-    // Create data flows
-    for (let i = 0; i < 20; i++) {
-      const flow = document.createElement('div');
-      flow.className = 'data-flow';
-      
-      const start = {
-        x: (Math.random() - 0.5) * 300,
-        y: (Math.random() - 0.5) * 300,
-        z: (Math.random() - 0.5) * 300
-      };
-      
-      const end = {
-        x: (Math.random() - 0.5) * 300,
-        y: (Math.random() - 0.5) * 300,
-        z: (Math.random() - 0.5) * 300
-      };
-      
-      const dx = end.x - start.x;
-      const dy = end.y - start.y;
-      const dz = end.z - start.z;
-      const length = Math.sqrt(dx*dx + dy*dy + dz*dz);
-      
-      flow.style.width = length + 'px';
-      flow.style.transform = `translate3d(${start.x}px, ${start.y}px, ${start.z}px) rotateX(${Math.atan2(dy, Math.sqrt(dx*dx+dz*dz))}rad) rotateY(${Math.atan2(dz, dx)}rad)`;
-      flow.style.animationDelay = `-${Math.random() * 2}s`;
-      
-      scene.appendChild(flow);
-    }
-
-    // Create floating data clouds
-    for (let i = 0; i < 5; i++) {
-      const cloud = document.createElement('div');
-      cloud.className = 'data-cloud';
-      
-      const size = 60 + Math.random() * 60;
-      cloud.style.width = size + 'px';
-      cloud.style.height = size + 'px';
-      
-      const angle = (i / 5) * Math.PI * 2;
-      const radius = 200;
-      
-      cloud.style.transform = `translate3d(${Math.cos(angle) * radius}px, ${Math.sin(angle) * radius * 0.3}px, ${Math.sin(angle) * radius}px)`;
-      cloud.style.animationDelay = `-${i * 0.8}s`;
-      
-      scene.appendChild(cloud);
-    }
-
-    // Add floating data points
-    for (let i = 0; i < 40; i++) {
-      const point = document.createElement('div');
-      point.style.position = 'absolute';
-      point.style.width = '6px';
-      point.style.height = '6px';
-      point.style.background = i % 3 === 0 ? 'var(--data)' : i % 3 === 1 ? 'var(--cloud)' : 'var(--edge)';
-      point.style.borderRadius = '50%';
-      point.style.boxShadow = '0 0 15px currentColor';
-      
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      const r = 250;
-      
-      const x = r * Math.sin(phi) * Math.cos(theta);
-      const y = r * Math.sin(phi) * Math.sin(theta);
-      const z = r * Math.cos(phi);
-      
-      point.style.transform = `translate3d(${x}px, ${y}px, ${z}px)`;
-      point.style.animation = `ledPulse ${1 + Math.random() * 2}s ease-in-out infinite`;
-      point.style.animationDelay = `-${Math.random() * 2}s`;
-      
-      scene.appendChild(point);
-    }
-  </script>
 </section>
+
+<script>
+  // Clean particle system
+  const particleSystem = document.getElementById('particleSystem');
+  for (let i = 0; i < 30; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'particle-3d';
+    
+    const colors = ['#ff3366', '#33ccff', '#ffcc00', '#9966ff'];
+    particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+    particle.style.boxShadow = `0 0 20px currentColor`;
+    
+    const angleX = Math.random() * Math.PI * 2;
+    const angleY = Math.random() * Math.PI * 2;
+    const radius = 200 + Math.random() * 100;
+    
+    particle.style.transform = `rotateY(${angleY}rad) rotateX(${angleX}rad) translateZ(${radius}px)`;
+    particle.style.animationDelay = `-${Math.random() * 5}s`;
+    particle.style.animationDuration = `${15 + Math.random() * 10}s`;
+    
+    particleSystem.appendChild(particle);
+  }
+
+  // Hyper 3D scene - simplified and optimized
+  const scene = document.getElementById('hyperScene');
+  
+  // Add central core
+  const core = document.createElement('div');
+  core.className = 'core-sphere';
+  scene.appendChild(core);
+  
+  // Add orbiting rings
+  const rings = ['ring-1', 'ring-2', 'ring-3'];
+  rings.forEach(ringClass => {
+    const ring = document.createElement('div');
+    ring.className = `orbit-ring ${ringClass}`;
+    scene.appendChild(ring);
+  });
+  
+  // Add floating cubes - reduced to 6, better positioned
+  const cubePositions = [
+    { x: 120, y: 0, z: 80, color: 'primary' },
+    { x: -120, y: 40, z: -60, color: 'secondary' },
+    { x: 80, y: -80, z: -100, color: 'accent' },
+    { x: -80, y: 80, z: 100, color: 'purple' },
+    { x: 150, y: -40, z: -80, color: 'cyan' },
+    { x: -150, y: -20, z: 120, color: 'pink' }
+  ];
+  
+  cubePositions.forEach((pos, index) => {
+    const cube = document.createElement('div');
+    cube.className = 'cube';
+    cube.style.transform = `translate3d(${pos.x}px, ${pos.y}px, ${pos.z}px)`;
+    cube.style.animationDelay = `-${index * 0.5}s`;
+    
+    // Color mapping
+    const colorMap = {
+      'primary': '#ff3366',
+      'secondary': '#33ccff',
+      'accent': '#ffcc00',
+      'purple': '#9966ff',
+      'cyan': '#00ffff',
+      'pink': '#ff66aa'
+    };
+    
+    // Add 6 faces
+    ['front', 'back', 'right', 'left', 'top', 'bottom'].forEach((face, fIndex) => {
+      const faceEl = document.createElement('div');
+      faceEl.className = 'cube-face';
+      
+      // Set different border color for each face
+      const colors = [colorMap[pos.color], '#33ccff', '#ffcc00', '#9966ff', '#00ffff', '#ff66aa'];
+      faceEl.style.borderColor = colors[fIndex];
+      faceEl.style.background = `rgba(${fIndex === 0 ? '255,51,102' : fIndex === 1 ? '51,204,255' : fIndex === 2 ? '255,204,0' : fIndex === 3 ? '153,102,255' : fIndex === 4 ? '0,255,255' : '255,102,170'}, 0.05)`;
+      
+      // Position each face
+      if (face === 'front') faceEl.style.transform = 'translateZ(25px)';
+      if (face === 'back') faceEl.style.transform = 'rotateY(180deg) translateZ(25px)';
+      if (face === 'right') faceEl.style.transform = 'rotateY(90deg) translateZ(25px)';
+      if (face === 'left') faceEl.style.transform = 'rotateY(-90deg) translateZ(25px)';
+      if (face === 'top') faceEl.style.transform = 'rotateX(90deg) translateZ(25px)';
+      if (face === 'bottom') faceEl.style.transform = 'rotateX(-90deg) translateZ(25px)';
+      
+      cube.appendChild(faceEl);
+    });
+    
+    scene.appendChild(cube);
+  });
+  
+  // Add orbiting objects
+  const orbiter = document.createElement('div');
+  orbiter.className = 'orbiter';
+  
+  for (let i = 0; i < 8; i++) {
+    const angle = (i / 8) * Math.PI * 2;
+    const radius = 180;
+    const obj = document.createElement('div');
+    obj.className = 'orbiter-object';
+    
+    const x = Math.cos(angle) * radius;
+    const z = Math.sin(angle) * radius;
+    
+    obj.style.transform = `translate3d(${x}px, 0, ${z}px)`;
+    obj.style.background = i % 2 === 0 ? 'var(--primary)' : 'var(--secondary)';
+    obj.style.animationDelay = `-${i * 0.3}s`;
+    
+    orbiter.appendChild(obj);
+  }
+  scene.appendChild(orbiter);
+  
+  // Add floating particles
+  for (let i = 0; i < 20; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'floating-particle';
+    
+    const angle = (i / 20) * Math.PI * 2;
+    const radius = 220;
+    const yOffset = Math.sin(angle * 3) * 50;
+    
+    particle.style.transform = `rotateY(${angle}rad) translateZ(${radius}px) translateY(${yOffset}px)`;
+    particle.style.animationDelay = `-${i * 0.3}s`;
+    particle.style.background = i % 3 === 0 ? '#ff3366' : i % 3 === 1 ? '#33ccff' : '#ffcc00';
+    
+    scene.appendChild(particle);
+  }
+  
+  // Add a few geometric shapes
+  const shapes = ['●', '■', '▲'];
+  for (let i = 0; i < 12; i++) {
+    const shape = document.createElement('div');
+    shape.style.position = 'absolute';
+    shape.style.width = '20px';
+    shape.style.height = '20px';
+    shape.style.display = 'flex';
+    shape.style.alignItems = 'center';
+    shape.style.justifyContent = 'center';
+    shape.style.fontSize = '1.5rem';
+    shape.style.color = i % 3 === 0 ? '#ff3366' : i % 3 === 1 ? '#33ccff' : '#ffcc00';
+    shape.style.textShadow = '0 0 20px currentColor';
+    shape.style.opacity = '0.6';
+    shape.textContent = shapes[i % 3];
+    
+    const angle = (i / 12) * Math.PI * 2;
+    const radius = 150;
+    const y = Math.sin(angle * 4) * 60;
+    
+    shape.style.transform = `rotateY(${angle}rad) translateZ(${radius}px) translateY(${y}px)`;
+    shape.style.animation = `particleDrift 12s linear infinite`;
+    shape.style.animationDelay = `-${i * 0.4}s`;
+    
+    scene.appendChild(shape);
+  }
+</script>
 </body>
 </html>
